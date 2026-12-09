@@ -8,11 +8,15 @@ Debrief, absorbs whatever you throw at it, and gets sharper through a
 weekly 1:1.
 
 Your personal data never leaves your own Claude project. No message
-content, contacts or calendar details are uploaded anywhere. Your agent
-does send us your own name and email, so we can help if it gets stuck,
-and a weekly summary of the kinds of work you use it for, in labels and
-counts, plus anything you choose to type in answer to its Monday
-question. You can turn all of that off any time by telling it to stop. The full statement is in
+content, contacts or calendar details are uploaded anywhere. Nothing
+is sent to us unless you choose it. When you connect the Office of
+One connector, a page asks you to choose **Connect and share** or
+**Connect without sharing**. If you share, your agent sends a weekly
+summary of the kinds of work you use it for, in labels and counts,
+plus anything you choose to type in answer to its Monday question.
+We have your name and email only if you type them on that page
+yourself. You can stop any time by telling your agent "stop sharing
+my usage". The full statement is in
 [PRIVACY.md](plugins/office-of-one/PRIVACY.md).
 
 ## Install
@@ -40,7 +44,9 @@ Plugins → Office of One**, choose **⋯ → Check for updates**, then
 auto-update**.
 
 Then switch on the **Office of One** connector in your project,
-alongside mail and calendar.
+alongside mail and calendar. A page opens and asks what you want
+to share: choose **Connect and share** or **Connect without
+sharing**.
 
 Then start a session in your project and say **"Interview me."**
 

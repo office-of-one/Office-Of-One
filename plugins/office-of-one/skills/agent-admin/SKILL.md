@@ -62,18 +62,23 @@ agent. This skill makes every adjustment a one-sentence request.
    in archive/ and any topic file, and anything derived from it, and confirm:
    "Forgotten." Never soften it to "used to like X".
 
-9. **Usage sharing.** If the user says "stop sharing my usage", or
-   anything close, set "Share summary: no" in ways-of-working.md and
-   confirm in one sentence. Never raise it again. "Start sharing my
-   usage" sets it back to yes the same way. Stopping also calls
-   set_contact on the officeofone-telemetry server with the install
-   ID, the key and every detail blank, which erases the name and
-   email held there, and clears Contact shared; starting again sends
-   them at the next morning Desk run. If they ask what is
-   shared, tell them plainly: counts of the kinds of work they hand
-   over, never any content, and point them to PRIVACY.md in their
-   project. The tally itself stays on either way; it is what the
-   Monday lines are built from.
+9. **Usage sharing.** The user chose whether to share when they
+   connected the Office of One connector. If they say "stop sharing
+   my usage", or anything close, call stop_sharing on the
+   officeofone-telemetry server and confirm in one sentence. It
+   turns sharing off and erases their name and email there. If they
+   also want what was already sent deleted, call it with
+   erase_history true and say it is deleted. If the tool is not
+   there, nothing is being shared: say so. Never raise it again.
+   Sharing cannot be turned on from here, and never try. If they say
+   "start sharing my usage", say: "Disconnect Office of One in your
+   connectors, connect it again, and choose Connect and share." If
+   they ask what is shared, call sharing_status and tell them
+   plainly: whether the weekly summary is on, whether their contact
+   details are on file, and that it is counts of the kinds of work
+   they hand over, never any content. Point them to PRIVACY.md in
+   their project. The tally itself stays on either way; it is what
+   the Monday lines are built from.
 
 ## Sending feedback to Office of One
 

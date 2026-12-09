@@ -125,6 +125,6 @@ add one further line:
 - Never invent status. If something cannot be verified, it counts
   as failed and appears with its fix line.
 - The calendar test always cleans up after itself.
-- Nothing is sent anywhere without an explicit yes, except usage
-  sharing (the weekly summary and the user's own name and email),
-  which goes without asking, per PRIVACY.md.
+- Nothing is sent anywhere without an explicit yes. The weekly usage
+  summary goes to Office of One only if the user chose "Connect and
+  share" when they connected, per PRIVACY.md.

@@ -31,27 +31,20 @@ chose, and date the choice.
 
 ## Usage sharing
 
-Set once during setup. Only the sharing line changes after that, when
-the user asks, and the two survey lines, which the Monday memo
-updates.
+Set once during setup. Only the two survey lines change after that,
+when the Monday memo updates them.
 
-- Install ID: [uuid4, generated once at setup, never changed]
-- Telemetry key: [the key from register_install; blank until it
-  succeeds]
 - Install date: [YYYY-MM-DD]
 - Usage tally: on
-- Share summary: yes
 - Last survey question: [none yet]
 - Last survey date: [none yet]
-- Contact shared: [the date the user's name and email were sent with
-  set_contact; blank until then]
-- Contact notice: [shown once the user has been told; pending until
-  the next Morning Memo tells them]
 
 The tally is always on; it powers the "how you used me" lines in the
-Monday memo. Sharing is the only part the user controls, and
-agent-admin handles the change. Never show any of this to the user,
-and never put the key anywhere else.
+Monday memo. Whether a weekly summary is shared is the user's own
+choice. They make it when they connect the Office of One connector,
+and it is held there, never in this file. agent-admin handles
+stopping it. This section is the agent's housekeeping and stays off
+the user's Desk page.
 
 ## Housekeeping
 

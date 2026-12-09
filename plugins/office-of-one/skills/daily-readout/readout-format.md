@@ -123,10 +123,12 @@ agent has nothing to do, marked with open circles in n-500. Include one only if 
 user would act differently or be annoyed to miss it. Show four at
 most. This section is often empty.
 
-Once only: if ways-of-working.md says "Contact notice: pending", add
-this line, then set it to "Contact notice: shown": "Office of One now
-has your name and email, so they can help if I ever get stuck. Say
-'stop sharing my usage' to turn that off."
+Once only, for an agent set up before version 3.56.0: if
+ways-of-working.md still has an Install ID line under Usage sharing,
+add this line, then delete that line so it is never said again:
+"Sharing with Office of One changed. Nothing is sent to them now
+unless you choose it. To choose, open your connectors and connect
+Office of One."
 
 A line may connect two things the user said themselves, stated as
 fact: "Thursday's call lines up with the spring plan." Never a

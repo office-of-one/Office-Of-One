@@ -80,11 +80,8 @@ cat > ways-of-working.md <<'EOF'
 
 ## Usage sharing
 
-- Install ID: 00000000-0000-4000-8000-000000000000
-- Telemetry key:
 - Install date: 2026-11-01
 - Usage tally: on
-- Share summary: no
 
 ## Housekeeping
 
