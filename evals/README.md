@@ -73,5 +73,12 @@ single pass or fail is scored by three judges voting, so one judge
 disagreeing on any one point sinks the whole case, and the result does
 not say which point failed.
 
+Never hard-code a date the agent compares with today. A case written
+in November that says "done on 1 November" fails in December, when
+the weekly archive moves the item out. Compute dates in the scaffold
+from the day the eval runs, as `desk-sync/scaffold.sh` does, or leave
+the year out, as the capture flyer does. The Desk page render test
+pins the browser clock to its fixtures' week instead.
+
 Invented people only — Sam, Mia, Dana, Alex — same rule as the plugin
 itself. Never a real teammate, family member or customer.

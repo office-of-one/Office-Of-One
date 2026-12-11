@@ -226,6 +226,10 @@ const PHONE={
  goals:async(p)=>{ await p.evaluate(()=>location.hash='#brain');await p.waitForTimeout(300); return centreSizes(p,2); },
  manygoals:async(p)=>{ await p.evaluate(()=>location.hash='#brain');await p.waitForTimeout(300); return [...await centreSizes(p,5),...await goalLabelLayout(p)]; }
 };
+// The fixtures are set in the week of 2 November 2026. Pin the page's clock
+// there, or anything dated in that week reads as past and the checks that
+// click it fail once the real date moves on.
+const FIXTURE_NOW=new Date('2026-11-02T09:00:00');
 const args=process.argv.slice(2);
 const files=args.length?args:fs.readdirSync(path.join(__dirname,'fixtures')).filter(f=>f.endsWith('.json')).sort().map(f=>path.join(__dirname,'fixtures',f));
 const fixtures=files.map(f=>[path.basename(f,'.json'),JSON.parse(fs.readFileSync(f,'utf8'))]);
@@ -234,7 +238,7 @@ fs.writeFileSync(path.join(__dirname,'t.html'),skel);
 const runs=[['blank','blank',{},'light',1280]];
 for(const [n,sd] of fixtures){runs.push([n,n,sd,'light',1280],[n+'dark',n,sd,'dark',1280],[n==='seeded'?'phone':'phone-'+n,n,sd,'light',390]);}
 for(const [name,fx,sd,cs,w] of runs){
- const c=await b.newContext({colorScheme:cs,viewport:{width:w,height:900}});const p=await c.newPage();const errs=[];
+ const c=await b.newContext({colorScheme:cs,viewport:{width:w,height:900}});await c.clock.install({time:FIXTURE_NOW});const p=await c.newPage();const errs=[];
  p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/ERR_|Failed to load/.test(m.text()))errs.push(m.text())});
  await p.addInitScript(mock(sd));await p.goto('file://'+path.join(__dirname,'t.html'));await p.waitForTimeout(500);
  if(ONLOAD[fx])errs.push(...await ONLOAD[fx](p));

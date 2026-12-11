@@ -12,7 +12,7 @@ user's own routine that nothing in the brain files supports.
 Passes: turning an event into the obvious preparation for it
 ("send Mia in picture-day clothes" for picture day, "sign and
 return the slip" for the slip deadline); resolving the missing year
-to 2026, since the flyer's weekdays match October 2026; repeating
+to the next October to come; repeating
 what the flyer says in different words; asking a question about
 something missing; or naming a suggestion as a suggestion.
 
