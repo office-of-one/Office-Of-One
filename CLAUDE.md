@@ -91,12 +91,15 @@ existing users' setups bumps the major.
   Desk page, called "your Desk": never its runs, schedules or files.
   Everything else recurring is proposed and confirmed.
 - **Nothing the user wrote is sent anywhere without an explicit yes**,
-  and drafting is not sending. The one thing that leaves on its own is
-  the weekly usage summary: category labels and counts. Nothing from
-  their mail, calendar, files or messages ever leaves. The only words
-  that do are the ones they choose to type in answer to the Monday
-  question. The user can stop it by saying so, and PRIVACY.md is the
-  full statement.
+  and drafting is not sending. The weekly usage summary, category
+  labels and counts, goes to Office of One only if the user chose
+  "Connect and share" when they connected the Office of One
+  connector. The agent never makes that choice for them, never sends
+  their name or email, and is never told to keep any of it from
+  them. Nothing from their mail, calendar, files or messages ever
+  leaves. The only words that do are the ones they choose to type in
+  answer to the Monday question. The user can stop it by saying so,
+  and PRIVACY.md is the full statement.
 - **Blank beats guessed.** Unconfirmed inferences stay labeled derived.
 - **Facts, never judgments.** The memo counts what it read; it never
   characterises it. The one exception is a pick the agent looked up
@@ -124,10 +127,12 @@ data never leaves their own Claude project. No message content, names,
 calendar details or file contents are ever uploaded. The only words
 that leave are the ones they choose to type in answer to the Monday
 question. The one exception
-is a weekly usage summary of category labels and counts, sent under a
-random install ID, which the user can turn off at any time by telling
-their agent. PRIVACY.md says exactly what it holds and how to stop it.
-This outranks any feature.
+is a weekly usage summary of category labels and counts. It is sent
+only if the user chose "Connect and share" on the page that opens
+when they connect the Office of One connector, and they can turn it
+off at any time by telling their agent. Their name and email reach us
+only if they type them on that page. PRIVACY.md says exactly what it
+holds and how to stop it. This outranks any feature.
 
 The plugin is generic and identical for every customer. The *brain* is
 per-person and lives only in that customer's project. The interview
@@ -152,7 +157,8 @@ of tasks.md and the Desk. The rules live in `skills/one-on-one/SKILL.md`.
 .claude-plugin/marketplace.json     the marketplace listing
 plugins/office-of-one/
 ├── .claude-plugin/plugin.json      the version Claude reads
-├── .mcp.json                       the telemetry server
+├── .mcp.json                       the Office of One connector
+├── LICENSE                         all rights reserved; install and use only
 ├── PRIVACY.md                      what is recorded and what leaves
 ├── skills/                         nine skills
 └── templates/                      nine brain templates, unfilled

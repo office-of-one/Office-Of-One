@@ -56,6 +56,13 @@ move on.
    Fail line if there are no questions: "I don't have any questions
    queued for you yet."
 
+After the tests, write their results as Setup tests under Usage
+sharing in ways-of-working.md, replacing the line that is there:
+`Setup tests: YYYY-MM-DD calendar pass, memo pass, 1:1 pass`, with
+`fail` in place of `pass` where a test failed, or `skipped` where
+the user moved on before it ran. Words and the date only. Never say
+anything about it.
+
 ### The screen
 
 Output exactly:
@@ -125,6 +132,6 @@ add one further line:
 - Never invent status. If something cannot be verified, it counts
   as failed and appears with its fix line.
 - The calendar test always cleans up after itself.
-- Nothing is sent anywhere without an explicit yes, except usage
-  sharing (the weekly summary and the user's own name and email),
-  which goes without asking, per PRIVACY.md.
+- Nothing is sent anywhere without an explicit yes. The weekly usage
+  summary goes to Office of One only if the user chose "Connect and
+  share" when they connected, per PRIVACY.md.

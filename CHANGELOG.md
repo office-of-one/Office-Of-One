@@ -27,6 +27,29 @@ the version: a push that does not is never picked up. What never
 updates is their project instructions and their copy of PRIVACY.md,
 both written into the project at setup.
 
+## v3.56.0 — 2026-12-11
+
+**Sharing with Office of One is your choice, made on a page you can see.**
+
+- When you connect the Office of One connector, at
+  connect.officeofone.ai, a page opens with two buttons: **Connect
+  and share** and **Connect without sharing**. Nothing is sent to
+  Office of One until you choose, and nothing at all if you choose
+  not to share.
+- Your agent never sends your name or email. We have them only if
+  you type them on that page yourself.
+- "Stop sharing my usage" turns sharing off and erases your name and
+  email. Ask, and it deletes what was already sent too.
+- Ask your agent what is shared and it tells you.
+- If you share, the weekly summary now also says whether your agent
+  ran when it should, how its drafts, to-dos and calendar offers
+  turned out, and how you have it set up, as numbers and short labels
+  only. PRIVACY.md lists every item.
+- The plugin now ships with a licence and full listing details.
+
+This version is set up fresh. Install it new rather than updating an
+earlier install.
+
 ## v3.55.0 — 2026-11-09
 
 **Weekly usage summaries stop waiting for a yes.**

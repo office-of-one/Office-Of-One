@@ -31,13 +31,24 @@ run the Desk, use the desk skill instead.
    further.
 2. **Check the Desk ran.** If any other open item has no state
    recorded, the Desk did not run or did not finish. Run the desk
-   skill's steps now, then write the memo. A late memo beats a thin one.
+   skill's steps now, with `caught-up yes` on its run line, then
+   write the memo. A late memo beats a thin one.
 3. **Write the memo**, in the order `readout-format.md` sets.
 4. **Send** the HTML and the plain-text alternative. If no mail
    connector is available, deliver in the app only and say so once,
    in a single line at the end: "I couldn't email this one. Say
    'Test my setup' and I'll help you connect mail." Never fail
    silently.
+5. **Count the run.** Append one line to usage-memo.md:
+
+       YYYY-MM-DD HH:MM | morning|evening | sent|app-only | failed LIST
+
+   `failed` lists what the sources line named as not opened, from
+   `mail` `calendar` `files` `desk-page`, separated by commas, or
+   `none`. If ways-of-working.md has no First memo line under Usage
+   sharing and this memo was sent by email, write today's date as
+   First memo there. Words and dates only, never an item. The test
+   run counts nothing.
 
 ## The test run
 
@@ -85,7 +96,8 @@ interval is one hour, so never promise anything faster.
 The user replies in their own words, usually by number ("do 6 and
 7", "1 is sent, 8 pushed"). Resolve by number first, then name,
 then time, against the numbering in tasks.md. Act on what is
-reversible, ask on what is not, then update the ledger. A reply that
+reversible, ask on what is not, then update the ledger. Append one
+line to usage-memo.md for the reply: `YYYY-MM-DD HH:MM | reply`. A reply that
 answers the Monday question is not a to-do: add it to survey.md with
 the date and the question number.
 

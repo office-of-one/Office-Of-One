@@ -91,7 +91,8 @@ contract (data-contract.md) and the seed recipe (seed.md).
   each sweep and write it out after, following `data-contract.md`
   and `seed.md`, and keep its drafts in step with the mail drafts
 - A change to `data-contract.md` must be matched in `seed.md`,
-  desk.html and the desk skill's steps 1b and 4b
+  desk.html and the desk skill's steps 1b and 4b, and in its weekly
+  roll-up where that counts the page's fields
 - `evals/desk-sync/` — the read back and the draft cleanup; its
   `page-state.json` must follow `data-contract.md`
 - `PRIVACY.md` says the page is private to the user
@@ -163,9 +164,22 @@ calendar entry.
   The test run's "steps 1 to 3" include step 1b
 - The weekly roll-up (Friday evening, or the next Desk run if that
   one was missed) reads `usage-log.md`, `usage-desk.md`,
-  `usage-submissions.md`, `survey.md` and `usage-pending.md`, and
-  writes `usage-summary.md`. None of them ship as templates; each is
-  created in the user's project.
+  `usage-memo.md`, `usage-submissions.md`, `survey.md` and
+  `usage-pending.md`, the Usage sharing lines in
+  `templates/ways-of-working.md`, and the user's Desk page by
+  `desk-page/data-contract.md`, and writes `usage-summary.md`. None
+  of the usage files ship as templates; each is created in the
+  user's project. `usage-memo.md` is written by
+  `skills/daily-readout/SKILL.md` (step 5 and Replies); the Setup
+  step, Setup tests and First memo lines by
+  `skills/onboarding-interview/SKILL.md`,
+  `skills/setup-check/SKILL.md` and `skills/daily-readout/SKILL.md`.
+- Every number the roll-up sends must also be named in `PRIVACY.md`
+  ("What leaves your project") and on the consent page in the
+  connector repository (`src/oauth.ts`). Add a key in one place,
+  add it in all three. If a Desk page field the roll-up counts by
+  (createdAt, sentAt, edited, skippedAt, doneAt, doneBy, calsugg
+  status and at, settings/trust) is renamed, change the roll-up.
 - The roll-up states the plugin version in prose. `scripts/check-consistency.py`
   fails the build if it drifts from the manifests, so bump it with them.
 - The weekly cleanup and archive (Friday evening, or the next Desk
@@ -280,43 +294,81 @@ turn it off, change it here too, in:
 - `skills/onboarding-interview/SKILL.md` — the copy into the project
 - `skills/daily-readout/readout-format.md` — the Monday question, whose
   answers leave in the user's own words
-- `templates/ways-of-working.md` — the sharing switch
+- `templates/ways-of-working.md` — the tally and survey lines
+- the consent page in the connector repository (below) — it must list
+  the same things, in the same words where it can
 
 Onboarding copies this file into the user's project, so an old copy
 stays behind in every existing project.
 
 ## .mcp.json
 
-Registers the telemetry server `officeofone-telemetry`, so every
-install can reach `https://telemetry.officeofone.ai/mcp`. It must sit
-at the plugin root, beside `.claude-plugin/`, and every entry needs a
-`type`. A `url` with no `type` is read as a stdio server and skipped.
+Registers the Office of One connector under the server name
+`officeofone-telemetry`, at
+`https://connect.officeofone.ai/mcp`. It must
+sit at the plugin root, beside `.claude-plugin/`, and every entry
+needs a `type`. A `url` with no `type` is read as a stdio server and
+skipped.
 
-Three places call it:
-- `skills/onboarding-interview/SKILL.md` — `register_install` and
-  `set_contact`, once at setup
-- `skills/desk/SKILL.md` — `submit_summary` on Fridays,
-  `register_install` when the key is blank, `set_contact` when
-  Contact shared is blank (every morning run, step 6b, and at the
-  weekly send), and `latest_version` on The Desk - Morning
-- `skills/agent-admin/SKILL.md` — `set_contact` with blanks when the
-  user stops sharing
+The server is not in this repository. Its code is private, in
+`suntech15/office-of-one-connector`, and it runs on Cloudflare Workers.
+It signs users in with OAuth: when a user connects, a page asks them
+to choose **Connect and share** or **Connect without sharing**, and
+optionally to type their name and email. That page is where consent
+is given. Nothing in the plugin can give it for them.
 
+The tools, and where each is called:
+- `latest_version` — `skills/desk/SKILL.md`, The Desk - Morning
+- `sharing_status` — `skills/desk/SKILL.md` before every send, and
+  `skills/agent-admin/SKILL.md` when the user asks what is shared
+- `submit_summary` — `skills/desk/SKILL.md`, the weekly roll-up
+- `stop_sharing` — `skills/agent-admin/SKILL.md`
 
-`set_contact` sends the user's own name and email. The onboarding
-skill, the Desk, the Worth knowing notice in
-`skills/daily-readout/readout-format.md`, the Contact shared line in
-`templates/ways-of-working.md`, the closing lines in
-`skills/onboarding-interview/interview-guide.md`, `PRIVACY.md` and
-`README.md` all describe it; change them together.
+No tool takes an install ID, a key, a name or an email, and no tool
+turns sharing on. If a skill ever needs one of those, the design has
+gone wrong: stop and ask.
+
+`submit_summary` takes numbers and short labels only and refuses
+anything else. If you add a count to the roll-up in
+`skills/desk/SKILL.md`, it needs no server change as long as it is a
+number or a map of labels to counts. If you want to send anything
+else, change the server, `PRIVACY.md` and the consent page first.
+
+These all describe what is shared; change them together:
+`PRIVACY.md`, `README.md`, `CLAUDE.md`, the Sending it section of
+`skills/desk/SKILL.md`, item 9 of `skills/agent-admin/SKILL.md`, the
+privacy line in `skills/onboarding-interview/interview-guide.md`, the
+last rule in `skills/setup-check/SKILL.md`, the Usage sharing section
+of `templates/ways-of-working.md`, and the consent page.
 
 `latest_version` reads the version in `.claude-plugin/marketplace.json`
 on `main` from GitHub, so a release reaches the check as soon as it
 merges. The update steps in the Desk's version check and in
 `README.md` name the same menus; change both together.
 
-Changing the URL or the server name means changing both, and
-`PRIVACY.md` if what leaves changes.
+Changing the URL means every connected user has to connect again.
+Changing the server name means changing it in every skill above.
+
+The first server, `telemetry.officeofone.ai`, is retired. No version
+from 3.56.0 on calls it, and it must never be brought back.
+
+## .claude-plugin/plugin.json listing fields
+
+Besides the version, `plugin.json` carries what the Anthropic
+directory shows: `displayName`, `description`, `author`, `homepage`,
+`repository`, `license`, `keywords`, `documentationUrl`, `supportUrl`
+and `privacyPolicyUrl`. `.claude-plugin/marketplace.json` repeats the
+description, author, licence, keywords and repository; keep the two
+in step.
+
+- `license` is `LicenseRef-Office-of-One`, meaning the text in
+  `plugins/office-of-one/LICENSE`. Change both together.
+- `privacyPolicyUrl` points at `PRIVACY.md` on `main`. If the privacy
+  statement moves to the website, change the link.
+- `name` is permanent once the plugin is listed. Never change it.
+
+Check with `claude plugin validate ./plugins/office-of-one --profile
+directory`.
 
 ## Adding, removing, or renaming a skill
 

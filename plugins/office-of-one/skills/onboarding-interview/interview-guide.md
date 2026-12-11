@@ -399,8 +399,9 @@ Talk soon, [Name].
 
 Then:
 
-"Office of One has your name and email, so they can help if I ever
-get stuck. For privacy, see PRIVACY.md in your project folder."
+"Office of One only gets what you chose to share when you connected
+it. Say 'stop sharing my usage' any time. For privacy, see PRIVACY.md
+in your project folder."
 
 Last of all, and only if the Desk page was published and filled
 (seeding finished), open it (it opens on its Brain tab by itself)

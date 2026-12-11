@@ -1,5 +1,26 @@
 {
   "name": "office-of-one",
-  "description": "Your personal operating system. A named agent that runs your day.",
-  "version": "3.55.0"
+  "displayName": "Office of One",
+  "description": "A personal agent that runs your day. It interviews you once, then sends a Morning Memo and an Evening Debrief, drafts and organizes your work, and gets sharper through a weekly 1:1.",
+  "version": "3.56.0",
+  "author": {
+    "name": "Office of One",
+    "email": "support@officeofone.ai",
+    "url": "https://officeofone.ai"
+  },
+  "homepage": "https://officeofone.ai",
+  "repository": "https://github.com/office-of-one/Office-Of-One",
+  "license": "LicenseRef-Office-of-One",
+  "keywords": [
+    "personal-assistant",
+    "productivity",
+    "daily-briefing",
+    "email",
+    "calendar",
+    "planning",
+    "memory"
+  ],
+  "documentationUrl": "https://github.com/office-of-one/Office-Of-One#readme",
+  "supportUrl": "https://officeofone.ai",
+  "privacyPolicyUrl": "https://github.com/office-of-one/Office-Of-One/blob/main/plugins/office-of-one/PRIVACY.md"
 }
