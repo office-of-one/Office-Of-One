@@ -84,9 +84,17 @@ Evening Debrief off, stop The Desk - Evening too.
    server does not answer, change nothing. The check sends the version
    number and nothing else. It is not memo material: it never appears
    in a memo or in chat unless the user asks.
-7. **Count the run.** Append one line to usage-desk.md: the date, the
-   time, how many open items had a state recorded at the end of this
-   run, and how many of those were bare. Numbers only, never an item.
+7. **Count the run.** Append one line to usage-desk.md:
+
+       YYYY-MM-DD HH:MM | run | stated N | bare N | offers N | caught-up yes|no | failed LIST
+
+   `stated` is how many open items had a state recorded at the end of
+   this run, and `bare` how many of those were bare. `offers` is how
+   many calendar offers this run put on their Desk. `caught-up` is
+   yes when a memo run started this run because the Desk had not run.
+   `failed` lists what could not be opened this run, from `mail`
+   `calendar` `files` `desk-page` `office-of-one`, separated by
+   commas, or `none`. Numbers and those words only, never an item.
 
 ## Keeping their Desk current (steps 1b and 4b)
 
@@ -302,6 +310,34 @@ and never appears in a memo or in chat.
    same week, treating it as empty if it does not exist, and add three
    numbers: how many Desk runs there were, how many items had a state
    recorded, and how many were left bare.
+   Then the numbers that show whether the agent works for them. Each
+   comes from one place, and a number whose place cannot be read this
+   run is left out, never guessed:
+   - **From usage-desk.md and usage-memo.md** for the week, each
+     treated as empty if it does not exist: how many Desk runs a
+     memo run had to start (`desk_catchups`), how many calendar
+     offers were made, how many memos were sent by kind, how many
+     replies to a memo arrived, and how many times each thing in a
+     `failed` list could not be opened, both files together.
+   - **From usage-log.md**: how many different days had an entry
+     with feature `1:1`, and how many days passed from the last entry
+     in the whole log to the week's Friday.
+   - **From their Desk** (the "Desk page:" line, read as step 1b
+     reads it): the drafts created, sent, sent after an edit, and
+     skipped in the week, by their createdAt, sentAt, edited and
+     skippedAt; the to-dos created, marked done and dismissed in the
+     week, by createdAt, doneAt and doneBy; the calendar offers added
+     and dismissed in the week, by the calsugg status and at; and how
+     many trust categories are set to each of auto, ask and never
+     right now. Count documents. Never read or copy what they say.
+   - **From ways-of-working.md**: the setup step reached, the last
+     setup test results, and the days from Install date to First
+     memo, under Usage sharing; how many workflows and how many topic
+     files are listed; and how many days of the week fell on or after
+     Install date.
+   - **From this run**: which mail the user has (`gmail`, `outlook`
+     or `none`) and how many connectors you can reach, not counting
+     Office of One.
 3. **Write every number in full.** Counts are exact, small ones
    included, and every bucket gets its percentage.
 4. **Write the two human lines** at the top of usage-summary.md, in
@@ -343,9 +379,36 @@ and never appears in a memo or in chat.
      "corrections_by_autonomy": { "3": { "count": 3, "reason": "wrong-tone" } },
      "desk_runs": 10,
      "desk_items_stated": 40,
-     "desk_items_bare": 1
+     "desk_items_bare": 1,
+     "scheduled_days": 7,
+     "memos": { "morning": 7, "evening": 6, "app_only": 0 },
+     "memo_replies": 4,
+     "desk_catchups": 1,
+     "failures": { "calendar": 1 },
+     "one_on_ones": 1,
+     "days_since_last_entry": 0,
+     "drafts": { "made": 9, "sent": 6, "edited": 2, "skipped": 1 },
+     "todos": { "opened": 12, "done": 8, "dismissed": 2 },
+     "calendar_offers": { "made": 4, "added": 2, "dismissed": 1 },
+     "trust": { "auto": 3, "ask": 4, "never": 1 },
+     "mail": { "gmail": 1 },
+     "connectors": 3,
+     "workflows": 1,
+     "topic_files": 2,
+     "setup_step": 7,
+     "setup_tests": { "calendar:pass": 1, "memo:pass": 1, "1:1:fail": 1 },
+     "days_to_first_memo": 1
    }
    ```
+
+   `scheduled_days` is how many days of the week fell on or after
+   Install date: each of them should have two Desk runs and two memos.
+   `memos` counts memos sent by email by kind, and those delivered in
+   the app only because mail could not send. `setup_tests` has one
+   label per test, `calendar`, `memo` or `1:1`, then `:pass`, `:fail`
+   or `:skipped`, from the last time the tests ran. `mail` is a map
+   with the one mail the user has, set to 1. Leave out any key whose
+   source could not be read.
 
    The usual labels are: contexts `work` `personal`
    `mixed`; artifacts `email` `message` `plan` `summary` `reminder`
@@ -537,7 +600,7 @@ Each week, move:
   weeks ago.
 - **What the cleanup set aside**: people with no line any more,
   superseded topic facts, emptied topic files, strays.
-- **usage-log.md, usage-desk.md and survey.md**: lines older than
+- **usage-log.md, usage-desk.md, usage-memo.md and survey.md**: lines older than
   eight weeks, but only from weeks already in usage-submissions.md
   or usage-pending.md. A week not yet rolled up keeps every line.
   Before the first usage-log.md line ever leaves, write Usage first

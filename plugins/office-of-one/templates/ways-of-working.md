@@ -31,11 +31,15 @@ chose, and date the choice.
 
 ## Usage sharing
 
-Set once during setup. Only the two survey lines change after that,
-when the Monday memo updates them.
+Set during setup. After that, the setup check rewrites Setup tests,
+the first memo sent writes First memo, and the Monday memo updates
+the two survey lines.
 
 - Install date: [YYYY-MM-DD]
 - Usage tally: on
+- Setup step: [1-7]
+- Setup tests: [YYYY-MM-DD calendar pass, memo pass, 1:1 pass]
+- First memo: [YYYY-MM-DD]
 - Last survey question: [none yet]
 - Last survey date: [none yet]
 

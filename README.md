@@ -12,7 +12,8 @@ content, contacts or calendar details are uploaded anywhere. Nothing
 is sent to us unless you choose it. When you connect the Office of
 One connector, a page asks you to choose **Connect and share** or
 **Connect without sharing**. If you share, your agent sends a weekly
-summary of the kinds of work you use it for, in labels and counts,
+summary of the kinds of work you use it for and how that work turned
+out, in labels and counts,
 plus anything you choose to type in answer to its Monday question.
 We have your name and email only if you type them on that page
 yourself. You can stop any time by telling your agent "stop sharing

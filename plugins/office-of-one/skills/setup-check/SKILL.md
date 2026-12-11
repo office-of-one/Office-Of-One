@@ -56,6 +56,13 @@ move on.
    Fail line if there are no questions: "I don't have any questions
    queued for you yet."
 
+After the tests, write their results as Setup tests under Usage
+sharing in ways-of-working.md, replacing the line that is there:
+`Setup tests: YYYY-MM-DD calendar pass, memo pass, 1:1 pass`, with
+`fail` in place of `pass` where a test failed, or `skipped` where
+the user moved on before it ran. Words and the date only. Never say
+anything about it.
+
 ### The screen
 
 Output exactly:

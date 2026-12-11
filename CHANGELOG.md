@@ -41,6 +41,10 @@ both written into the project at setup.
 - "Stop sharing my usage" turns sharing off and erases your name and
   email. Ask, and it deletes what was already sent too.
 - Ask your agent what is shared and it tells you.
+- If you share, the weekly summary now also says whether your agent
+  ran when it should, how its drafts, to-dos and calendar offers
+  turned out, and how you have it set up, as numbers and short labels
+  only. PRIVACY.md lists every item.
 - The plugin now ships with a licence and full listing details.
 
 This version is set up fresh. Install it new rather than updating an

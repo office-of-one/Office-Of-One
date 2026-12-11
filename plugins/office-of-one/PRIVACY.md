@@ -60,6 +60,18 @@ contains:
   you are running
 - How many jobs your agent worked on in the background each week, as
   numbers only
+- Whether it ran when it should: how many memos were sent, how many
+  you replied to, how many 1:1s you had, and how many times it could
+  not open your mail, calendar or files, as numbers only
+- How the work turned out: how many drafts it made and how many you
+  sent, edited or skipped, how many to-dos were opened, done or
+  dismissed, and how many calendar offers you added or dismissed, as
+  numbers only
+- How you have it set up: whether you use Gmail or Outlook, how many
+  connectors and topics it has, how many kinds of task you let it
+  handle on its own, how far setup got, which setup tests passed, and
+  how many days passed since setup and since you last used it, as
+  numbers and those labels only
 - Any answers you chose to give to the occasional question in your
   Monday memo, in your own words, exactly as you typed them, each
   with the question it answers

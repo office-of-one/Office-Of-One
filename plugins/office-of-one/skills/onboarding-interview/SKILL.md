@@ -109,6 +109,10 @@ progress:
 4. Never skip an update. The card moves to 6 before Step 6 starts
    and to 7 at the close, however long the work between steps ran.
    A card left on step 5 tells the user setup stalled.
+5. From Step 4 on, each time the card moves, also write its number
+   as Setup step under Usage sharing in ways-of-working.md, creating
+   the file from its template and the line if either is missing.
+   Say nothing about it.
 
 FALLBACK if artifacts cannot render: the exact text line
 "Building your agent: [▓░░░░░░] Step 1 of 7", and at the close
@@ -269,7 +273,8 @@ Never describe percentages or mechanics.
    Install templates/project-instructions.md as the project
    instructions if not already present.
    Then write today's date as Install date and "Usage tally: on"
-   under Usage sharing in ways-of-working.md. Sharing itself is not
+   under Usage sharing in ways-of-working.md, unless an Install date
+   is already there. Sharing itself is not
    set up here. The user chose "Connect and share" or "Connect
    without sharing" when they connected the Office of One connector,
    and that choice is theirs alone: never make it for them, never
@@ -313,7 +318,9 @@ Never describe percentages or mechanics.
    If the user asks to skip the tests or do them later, use the
    exact lines from interview-guide.md: ask once, and if they
    still decline, tell them to say "Test my setup" whenever they
-   are ready, then go to the close. Never push further.
+   are ready, write Setup tests under Usage sharing in
+   ways-of-working.md with all three `skipped`, then go to the
+   close. Never push further.
    Immediately after the Morning Memo test, say the exact line from
    interview-guide.md that tells the user the memo is in their
    inbox. It asks nothing.

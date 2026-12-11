@@ -91,7 +91,8 @@ contract (data-contract.md) and the seed recipe (seed.md).
   each sweep and write it out after, following `data-contract.md`
   and `seed.md`, and keep its drafts in step with the mail drafts
 - A change to `data-contract.md` must be matched in `seed.md`,
-  desk.html and the desk skill's steps 1b and 4b
+  desk.html and the desk skill's steps 1b and 4b, and in its weekly
+  roll-up where that counts the page's fields
 - `evals/desk-sync/` — the read back and the draft cleanup; its
   `page-state.json` must follow `data-contract.md`
 - `PRIVACY.md` says the page is private to the user
@@ -163,9 +164,22 @@ calendar entry.
   The test run's "steps 1 to 3" include step 1b
 - The weekly roll-up (Friday evening, or the next Desk run if that
   one was missed) reads `usage-log.md`, `usage-desk.md`,
-  `usage-submissions.md`, `survey.md` and `usage-pending.md`, and
-  writes `usage-summary.md`. None of them ship as templates; each is
-  created in the user's project.
+  `usage-memo.md`, `usage-submissions.md`, `survey.md` and
+  `usage-pending.md`, the Usage sharing lines in
+  `templates/ways-of-working.md`, and the user's Desk page by
+  `desk-page/data-contract.md`, and writes `usage-summary.md`. None
+  of the usage files ship as templates; each is created in the
+  user's project. `usage-memo.md` is written by
+  `skills/daily-readout/SKILL.md` (step 5 and Replies); the Setup
+  step, Setup tests and First memo lines by
+  `skills/onboarding-interview/SKILL.md`,
+  `skills/setup-check/SKILL.md` and `skills/daily-readout/SKILL.md`.
+- Every number the roll-up sends must also be named in `PRIVACY.md`
+  ("What leaves your project") and on the consent page in the
+  connector repository (`src/oauth.ts`). Add a key in one place,
+  add it in all three. If a Desk page field the roll-up counts by
+  (createdAt, sentAt, edited, skippedAt, doneAt, doneBy, calsugg
+  status and at, settings/trust) is renamed, change the roll-up.
 - The roll-up states the plugin version in prose. `scripts/check-consistency.py`
   fails the build if it drifts from the manifests, so bump it with them.
 - The weekly cleanup and archive (Friday evening, or the next Desk

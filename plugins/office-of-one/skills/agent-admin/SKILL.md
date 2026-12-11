@@ -76,7 +76,8 @@ agent. This skill makes every adjustment a one-sentence request.
    they ask what is shared, call sharing_status and tell them
    plainly: whether the weekly summary is on, whether their contact
    details are on file, and that it is counts of the kinds of work
-   they hand over, never any content. Point them to PRIVACY.md in
+   they hand over and how it turned out, how often the agent ran, and
+   how they have it set up, never any content. Point them to PRIVACY.md in
    their project. The tally itself stays on either way; it is what
    the Monday lines are built from.
 
