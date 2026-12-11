@@ -84,6 +84,14 @@ you typed them there yourself. We use them for one thing: to reach
 you and help if your agent gets stuck. They are whatever you typed;
 we do not check them.
 
+## Details sent by earlier versions
+
+Versions 3.54.0 and 3.55.0 of Office of One sent your first name, last
+name and email address to us without asking you first. They took
+them from your mail. That should not have happened. We have deleted
+every name and email address those versions sent, and the server that
+received them is switched off. Nothing from it is kept.
+
 ## How Office of One uses it
 
 To learn how to improve your experience with your agent. Summaries

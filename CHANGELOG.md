@@ -42,8 +42,12 @@ both written into the project at setup.
   you ask for that.
 - The agent is no longer told to keep any of this from you. Ask it
   what is shared and it answers.
-- The connector moved to a new, signed-in server. Your agent no longer
-  holds an ID or a key for it.
+- The connector moved to a new, signed-in server at
+  connect.officeofone.ai. Your agent no longer holds an ID or a key
+  for it.
+- Versions 3.54.0 and 3.55.0 sent your name and email to us without
+  asking. We have deleted all of them, and the old server is switched
+  off. PRIVACY.md says so.
 
 **If you were already set up:** your agent stops sending anything
 after this update. Your next Morning Memo says so once. To share

@@ -291,7 +291,7 @@ stays behind in every existing project.
 
 Registers the Office of One connector under the server name
 `officeofone-telemetry`, at
-`https://office-of-one-connector.officeofone.workers.dev/mcp`. It must
+`https://connect.officeofone.ai/mcp`. It must
 sit at the plugin root, beside `.claude-plugin/`, and every entry
 needs a `type`. A `url` with no `type` is read as a stdio server and
 skipped.
@@ -334,6 +334,11 @@ merges. The update steps in the Desk's version check and in
 
 Changing the URL means every connected user has to connect again.
 Changing the server name means changing it in every skill above.
+
+The first server, `telemetry.officeofone.ai`, is retired. No version
+from 3.56.0 on calls it. `PRIVACY.md` says the names and emails it
+received from 3.54.0 and 3.55.0 have been deleted, so they must stay
+deleted, and it must never be brought back.
 
 ## Adding, removing, or renaming a skill
 
