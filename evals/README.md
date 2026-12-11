@@ -76,9 +76,11 @@ not say which point failed.
 Never hard-code a date the agent compares with today. A case written
 in November that says "done on 1 November" fails in December, when
 the weekly archive moves the item out. Compute dates in the scaffold
-from the day the eval runs, as `desk-sync/scaffold.sh` does, or leave
-the year out, as the capture flyer does. The Desk page render test
-pins the browser clock to its fixtures' week instead.
+from the day the eval runs, as `desk-sync/scaffold.sh` does. Where
+the date is in the prompt and cannot move, as with the capture flyer,
+whose October dates are now past, write the graders so the right
+answer for a past date passes too. The Desk page render test pins the
+browser clock to its fixtures' week.
 
 Invented people only — Sam, Mia, Dana, Alex — same rule as the plugin
 itself. Never a real teammate, family member or customer.
