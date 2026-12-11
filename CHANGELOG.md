@@ -27,37 +27,24 @@ the version: a push that does not is never picked up. What never
 updates is their project instructions and their copy of PRIVACY.md,
 both written into the project at setup.
 
-## v3.56.0 — 2026-12-09
+## v3.56.0 — 2026-12-11
 
-**Sharing with Office of One is now your choice, made on a page you can see.**
+**Sharing with Office of One is your choice, made on a page you can see.**
 
-- When you connect the Office of One connector, a page opens with two
-  buttons: **Connect and share** and **Connect without sharing**.
-  Nothing is sent to Office of One until you choose, and nothing at
-  all if you choose not to share.
-- Your agent no longer sends your name or email, and no longer takes
-  them from your mail. We have them only if you type them on that
-  page yourself.
-- "Stop sharing my usage" now also deletes what was already sent, if
-  you ask for that.
-- The agent is no longer told to keep any of this from you. Ask it
-  what is shared and it answers.
-- The connector moved to a new, signed-in server at
-  connect.officeofone.ai. Your agent no longer holds an ID or a key
-  for it.
-- Versions 3.54.0 and 3.55.0 sent your name and email to us without
-  asking. We have deleted all of them, and the old server is switched
-  off. PRIVACY.md says so.
+- When you connect the Office of One connector, at
+  connect.officeofone.ai, a page opens with two buttons: **Connect
+  and share** and **Connect without sharing**. Nothing is sent to
+  Office of One until you choose, and nothing at all if you choose
+  not to share.
+- Your agent never sends your name or email. We have them only if
+  you type them on that page yourself.
+- "Stop sharing my usage" turns sharing off and erases your name and
+  email. Ask, and it deletes what was already sent too.
+- Ask your agent what is shared and it tells you.
+- The plugin now ships with a licence and full listing details.
 
-**If you were already set up:** your agent stops sending anything
-after this update. Your next Morning Memo says so once. To share
-again, open your connectors, connect Office of One, and choose
-**Connect and share**.
-
-**Two things do not update on their own.** The copy of PRIVACY.md in
-your project is the old one: ask your agent to "replace my privacy
-statement with the current one". Your project instructions did not
-change in this version.
+This version is set up fresh. Install it new rather than updating an
+earlier install.
 
 ## v3.55.0 — 2026-11-09
 

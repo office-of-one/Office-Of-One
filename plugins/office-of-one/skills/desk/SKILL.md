@@ -421,12 +421,6 @@ anything before it is made, and no tool turns sharing on.
   next Desk run, and at every run after, until each one succeeds.
   Apart from the one retry after "invalid_input", never try the same
   week twice in one run.
-- Lines an older version left under Usage sharing in
-  ways-of-working.md are no longer used: Install ID, Telemetry key,
-  Share summary, Contact shared and Contact notice. Delete the last
-  four when found. Leave the Install ID line: the Morning Memo uses
-  it once, to tell the user that sharing changed, and deletes it
-  then. Never send any of them anywhere.
 
 Never send a line from usage-log.md or from archive/, whole or in
 part. Never send anything from survey.md but the questions and their

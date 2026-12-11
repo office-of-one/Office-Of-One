@@ -101,4 +101,5 @@ manifests — they have to agree:
 
 ## Links
 
-Website: <https://officeofone.ai> · Contact: support@officeofone.ai
+Website: <https://officeofone.ai> · Contact: support@officeofone.ai ·
+Licence: [all rights reserved](plugins/office-of-one/LICENSE)

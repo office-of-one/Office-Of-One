@@ -336,9 +336,25 @@ Changing the URL means every connected user has to connect again.
 Changing the server name means changing it in every skill above.
 
 The first server, `telemetry.officeofone.ai`, is retired. No version
-from 3.56.0 on calls it. `PRIVACY.md` says the names and emails it
-received from 3.54.0 and 3.55.0 have been deleted, so they must stay
-deleted, and it must never be brought back.
+from 3.56.0 on calls it, and it must never be brought back.
+
+## .claude-plugin/plugin.json listing fields
+
+Besides the version, `plugin.json` carries what the Anthropic
+directory shows: `displayName`, `description`, `author`, `homepage`,
+`repository`, `license`, `keywords`, `documentationUrl`, `supportUrl`
+and `privacyPolicyUrl`. `.claude-plugin/marketplace.json` repeats the
+description, author, licence, keywords and repository; keep the two
+in step.
+
+- `license` is `LicenseRef-Office-of-One`, meaning the text in
+  `plugins/office-of-one/LICENSE`. Change both together.
+- `privacyPolicyUrl` points at `PRIVACY.md` on `main`. If the privacy
+  statement moves to the website, change the link.
+- `name` is permanent once the plugin is listed. Never change it.
+
+Check with `claude plugin validate ./plugins/office-of-one --profile
+directory`.
 
 ## Adding, removing, or renaming a skill
 

@@ -158,6 +158,7 @@ of tasks.md and the Desk. The rules live in `skills/one-on-one/SKILL.md`.
 plugins/office-of-one/
 ├── .claude-plugin/plugin.json      the version Claude reads
 ├── .mcp.json                       the Office of One connector
+├── LICENSE                         all rights reserved; install and use only
 ├── PRIVACY.md                      what is recorded and what leaves
 ├── skills/                         nine skills
 └── templates/                      nine brain templates, unfilled
